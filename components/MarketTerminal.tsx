@@ -1,0 +1,354 @@
+"use client";
+
+import React, { useState, useEffect, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
+import {
+  INITIAL_ASSETS,
+  MarketAsset,
+  REALTIME_SIGNALS,
+  TerminalSignal,
+  generateCandlestickHistory,
+} from "@/lib/marketData";
+import {
+  Terminal,
+  Activity,
+  Radio,
+  Bell,
+  Search,
+  SlidersHorizontal,
+  TrendingUp,
+  TrendingDown,
+  Layers,
+  Shield,
+  ArrowRight,
+  Maximize2,
+  RefreshCw,
+  Clock,
+  Sparkles,
+} from "lucide-react";
+
+const TradingViewChart = dynamic(() => import("./TradingViewChart"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[320px] bg-[#060d1d] flex items-center justify-center">
+      <div className="w-6 h-6 border-2 border-[#d4af37] border-t-transparent rounded-full animate-spin" />
+    </div>
+  ),
+});
+
+export default function MarketTerminal() {
+  const [terminalTab, setTerminalTab] = useState<"SIGNALS" | "WATCHLIST" | "ORDER_DEPTH" | "SCANNER">("SIGNALS");
+  const [selectedAsset, setSelectedAsset] = useState<MarketAsset>(INITIAL_ASSETS[0]);
+  const [signals, setSignals] = useState<TerminalSignal[]>(REALTIME_SIGNALS);
+  const [activeSignal, setActiveSignal] = useState<TerminalSignal>(REALTIME_SIGNALS[0]);
+  const [searchFilter, setSearchFilter] = useState("");
+  const [terminalTime, setTerminalTime] = useState<string>("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const d = new Date();
+      setTerminalTime(d.toLocaleTimeString("en-US", { hour12: false }));
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const chartData = useMemo(() => {
+    return generateCandlestickHistory(selectedAsset.price, "1D", selectedAsset.trend);
+  }, [selectedAsset]);
+
+  const filteredAssets = INITIAL_ASSETS.filter((a) =>
+    a.symbol.toLowerCase().includes(searchFilter.toLowerCase()) ||
+    a.name.toLowerCase().includes(searchFilter.toLowerCase())
+  );
+
+  return (
+    <section id="terminal" className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      {/* Section Header */}
+      <div className="text-center max-w-3xl mx-auto mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1e3a8a]/20 border border-[#d4af37]/30 mb-3"
+        >
+          <Terminal className="w-3.5 h-3.5 text-[#d4af37]" />
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+            Institutional Research Console
+          </span>
+        </motion.div>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4"
+        >
+          YOUR MARKET. <span className="gold-gradient-text">YOUR EDGE.</span>
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-light"
+        >
+          Immerse yourself in our live quantitative feed, order depth estimates, and real-time technical alerts.
+        </motion.p>
+      </div>
+
+      {/* Terminal Main Window Frame */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="rounded-2xl bg-[#050b18] border border-[#d4af37]/30 shadow-2xl shadow-black/80 overflow-hidden"
+      >
+        {/* Terminal Header Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 bg-[#081023] border-b border-[#15243e]">
+          {/* Left: Window Dots & Title */}
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-full bg-rose-500/80" />
+              <span className="w-3 h-3 rounded-full bg-amber-500/80" />
+              <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            </div>
+            <div className="h-4 w-px bg-slate-700" />
+            <span className="text-xs font-mono font-bold text-[#d4af37] tracking-wider flex items-center gap-1.5">
+              <Terminal className="w-3.5 h-3.5" />
+              ECMR TERMINAL v4.2 [PRO]
+            </span>
+          </div>
+
+          {/* Center Tabs */}
+          <div className="flex items-center gap-1 bg-[#050b18] p-1 rounded-lg border border-[#15243e]">
+            {(["SIGNALS", "WATCHLIST", "ORDER_DEPTH", "SCANNER"] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setTerminalTab(tab)}
+                className={`px-3 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${
+                  terminalTab === tab
+                    ? "bg-[#d4af37] text-slate-950 shadow-sm"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                {tab.replace("_", " ")}
+              </button>
+            ))}
+          </div>
+
+          {/* Right Status */}
+          <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
+            <div className="flex items-center gap-1 text-emerald-400">
+              <Radio className="w-3 h-3 animate-pulse" />
+              <span>ONLINE</span>
+            </div>
+            <span className="text-slate-200">{terminalTime} IST</span>
+          </div>
+        </div>
+
+        {/* Terminal Interior Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+          {/* Left Column: Watchlist & Search (4 Cols) */}
+          <div className="lg:col-span-4 border-r border-[#15243e] bg-[#060d1d]/80 p-4 space-y-4">
+            {/* Search Box */}
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search symbol / market..."
+                value={searchFilter}
+                onChange={(e) => setSearchFilter(e.target.value)}
+                className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#091024] border border-[#15243e] text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-[#d4af37]"
+              />
+            </div>
+
+            {/* Watchlist Scroller */}
+            <div className="space-y-1.5 max-h-[380px] overflow-y-auto pr-1">
+              {filteredAssets.map((asset) => {
+                const isSelected = asset.id === selectedAsset.id;
+                const isPositive = asset.change >= 0;
+                return (
+                  <div
+                    key={asset.id}
+                    onClick={() => setSelectedAsset(asset)}
+                    className={`p-2.5 rounded-lg text-xs font-mono cursor-pointer transition-colors flex items-center justify-between ${
+                      isSelected
+                        ? "bg-[#1e3a8a]/30 border border-[#d4af37]/60 text-white"
+                        : "bg-[#091024] border border-[#15243e] hover:bg-[#0c1836] text-slate-300"
+                    }`}
+                  >
+                    <div>
+                      <div className="font-bold flex items-center gap-2">
+                        <span>{asset.symbol}</span>
+                        <span className="text-[10px] text-slate-400 font-normal">
+                          {asset.exchange}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-slate-400 truncate max-w-[120px] block">
+                        {asset.name}
+                      </span>
+                    </div>
+
+                    <div className="text-right">
+                      <span className="font-bold text-white block">
+                        {asset.currency}{asset.price.toFixed(2)}
+                      </span>
+                      <span
+                        className={`text-[11px] font-bold ${
+                          isPositive ? "text-emerald-400" : "text-rose-400"
+                        }`}
+                      >
+                        {isPositive ? "+" : ""}{asset.changePercent.toFixed(2)}%
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Terminal Fast Stats */}
+            <div className="p-3 rounded-lg bg-[#091024] border border-[#15243e] text-[11px] font-mono space-y-1.5">
+              <div className="flex justify-between text-slate-400">
+                <span>Active Instrument:</span>
+                <span className="text-white font-bold">{selectedAsset.symbol}</span>
+              </div>
+              <div className="flex justify-between text-slate-400">
+                <span>Trend Bias:</span>
+                <span className="text-emerald-400 font-bold">{selectedAsset.trend}</span>
+              </div>
+              <div className="flex justify-between text-slate-400">
+                <span>24H Liquidity:</span>
+                <span className="text-[#d4af37] font-bold">{selectedAsset.volume}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Main Column: Chart + Dynamic Sub-panels (8 Cols) */}
+          <div className="lg:col-span-8 p-4 space-y-4 bg-[#050b18]">
+            {/* Live Mini Chart */}
+            <div className="rounded-xl overflow-hidden border border-[#15243e]">
+              <TradingViewChart
+                data={chartData}
+                chartType="candlestick"
+                showVolume={true}
+                showSma={true}
+                height={280}
+                currencySymbol={selectedAsset.currency}
+              />
+            </div>
+
+            {/* Dynamic Panel Content Based on Selected Tab */}
+            <div className="rounded-xl bg-[#081023] border border-[#15243e] p-4">
+              {terminalTab === "SIGNALS" && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#15243e] text-xs font-mono">
+                    <span className="text-[#d4af37] font-bold flex items-center gap-1.5">
+                      <Bell className="w-3.5 h-3.5" />
+                      LIVE ACTIONABLE RESEARCH SIGNALS
+                    </span>
+                    <span className="text-slate-400">5 High-Conviction Setups</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {signals.map((sig) => (
+                      <div
+                        key={sig.id}
+                        onClick={() => setActiveSignal(sig)}
+                        className={`p-3 rounded-lg border text-xs font-mono cursor-pointer transition-all ${
+                          activeSignal.id === sig.id
+                            ? "bg-[#0f1d3d] border-[#d4af37] shadow-md shadow-[#d4af37]/10"
+                            : "bg-[#060d1d] border-[#15243e] hover:border-slate-600"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="font-bold text-white">{sig.symbol}</span>
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400">
+                            {sig.type}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-300 font-sans line-clamp-2 mb-2">
+                          {sig.rationale}
+                        </p>
+                        <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-[#15243e]">
+                          <span>Target: <strong className="text-emerald-400">{sig.target}</strong></span>
+                          <span>SL: <strong className="text-rose-400">{sig.stopLoss}</strong></span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {terminalTab === "ORDER_DEPTH" && (
+                <div className="space-y-3 font-mono text-xs">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#15243e]">
+                    <span className="text-sky-300 font-bold">ESTIMATED INSTITUTIONAL ORDER DEPTH</span>
+                    <span className="text-slate-400">{selectedAsset.symbol}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    {/* Bids */}
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-[11px] text-slate-400 font-bold border-b border-slate-800 pb-1">
+                        <span>Bid Price</span>
+                        <span>Orders (Lots)</span>
+                      </div>
+                      <div className="flex justify-between text-emerald-400"><span>{(selectedAsset.price * 0.999).toFixed(2)}</span><span>14,200</span></div>
+                      <div className="flex justify-between text-emerald-400"><span>{(selectedAsset.price * 0.997).toFixed(2)}</span><span>28,500</span></div>
+                      <div className="flex justify-between text-emerald-400"><span>{(selectedAsset.price * 0.995).toFixed(2)}</span><span>45,100</span></div>
+                    </div>
+                    {/* Asks */}
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-[11px] text-slate-400 font-bold border-b border-slate-800 pb-1">
+                        <span>Ask Price</span>
+                        <span>Orders (Lots)</span>
+                      </div>
+                      <div className="flex justify-between text-rose-400"><span>{(selectedAsset.price * 1.001).toFixed(2)}</span><span>11,800</span></div>
+                      <div className="flex justify-between text-rose-400"><span>{(selectedAsset.price * 1.003).toFixed(2)}</span><span>19,400</span></div>
+                      <div className="flex justify-between text-rose-400"><span>{(selectedAsset.price * 1.005).toFixed(2)}</span><span>38,200</span></div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {terminalTab === "SCANNER" && (
+                <div className="space-y-2 font-mono text-xs">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#15243e]">
+                    <span className="text-amber-300 font-bold">MULTI-TIMEFRAME SCANNER RADAR</span>
+                    <span className="text-slate-400">Real-time Filter</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+                    <div className="p-2 rounded bg-[#060d1d] border border-emerald-500/30">
+                      <span className="text-slate-400 block mb-0.5">RSI 14 (&gt;60)</span>
+                      <span className="text-emerald-400 font-bold">24 Scrips Bullish</span>
+                    </div>
+                    <div className="p-2 rounded bg-[#060d1d] border border-[#d4af37]/30">
+                      <span className="text-slate-400 block mb-0.5">Volume 2.5x</span>
+                      <span className="text-[#d4af37] font-bold">8 Breakouts</span>
+                    </div>
+                    <div className="p-2 rounded bg-[#060d1d] border border-sky-500/30">
+                      <span className="text-slate-400 block mb-0.5">EMA 20/50 Cross</span>
+                      <span className="text-sky-300 font-bold">12 Active Setups</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {terminalTab === "WATCHLIST" && (
+                <div className="text-xs font-mono text-slate-300 space-y-2">
+                  <span className="text-white font-bold block">Selected Scrip Overview: {selectedAsset.name}</span>
+                  <p className="text-slate-400 text-xs font-sans">{selectedAsset.description}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}

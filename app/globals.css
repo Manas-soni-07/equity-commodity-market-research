@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --background: #040814;
+  --foreground: #f1f5f9;
+  
+  /* Brand Theme Colors */
+  --navy-deep: #030712;
+  --navy-dark: #060d1d;
+  --navy-card: #0b1528;
+  --navy-border: #15243e;
+  --navy-accent: #1e3a8a;
+  
+  /* Luxury Metallic Gold */
+  --gold-primary: #d4af37;
+  --gold-champagne: #f3e5ab;
+  --gold-dark: #997c1f;
+  --gold-glow: rgba(212, 175, 55, 0.25);
+  
+  /* Market Action Indicators */
+  --market-green: #10b981;
+  --market-red: #f43f5e;
+}
+
+@layer base {
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  
+  body {
+    background-color: #030712;
+    color: #f1f5f9;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030712;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d4af37;
+  }
+}
+
+/* Luxury Gold & Metallic Gradients */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fff2cc 0%, #d4af37 50%, #aa8218 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-champagne-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #f3e5ab 40%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.silver-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(to right, #d4af37, #f3e5ab, #aa8218) 1;
+}
+
+.bg-navy-gradient {
+  background: radial-gradient(circle at 50% 0%, #0e1b36 0%, #060d1f 50%, #030712 100%);
+}
+
+.bg-terminal-mesh {
+  background-image: 
+    linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-fine-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.gold-glow-box {
+  box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.15);
+}
+
+.gold-glow-button {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.gold-glow-button:hover {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.terminal-card {
+  background: rgba(9, 16, 32, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.terminal-card:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.12);
+  transform: translateY(-2px);
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.05); }
+}
+
+@keyframes floatCandle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 8s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: floatCandle 6s ease-in-out infinite;
+}
+
+.animate-scanline {
+  animation: scanLine 8s linear infinite;
+}
