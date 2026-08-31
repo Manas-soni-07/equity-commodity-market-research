@@ -17,14 +17,13 @@ export const BRAND_CONFIG = {
 };
 
 export const NAV_LINKS = [
-  { name: "Home", href: "#hero" },
-  { name: "Markets", href: "#live-markets" },
-  { name: "Market Pulse", href: "#market-pulse" },
-  { name: "Research", href: "#research" },
-  { name: "Insights", href: "#insights" },
-  { name: "Terminal", href: "#terminal" },
-  { name: "Methodology", href: "#process" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+  { name: "About", href: "/about" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Contact", href: "/contact" },
+  { name: "Career", href: "/career" },
+  { name: "Blog", href: "/blog" },
 ];
 
 export const PROCESS_STEPS = [

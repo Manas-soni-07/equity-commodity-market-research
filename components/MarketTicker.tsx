@@ -33,14 +33,14 @@ export default function MarketTicker() {
   const displayItems = [...tickerAssets, ...tickerAssets];
 
   return (
-    <div className="relative w-full bg-[#050b18] border-y border-[#15243e] overflow-hidden py-3 select-none z-20">
+    <div className="relative w-full bg-slate-50 border-y border-slate-200/90 overflow-hidden py-3 select-none z-20">
       {/* Glow sides for seamless fade */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#050b18] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#050b18] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
 
       {/* Floating Status Marker */}
-      <div className="absolute left-4 top-1/2 -translate-y-1/2 hidden md:flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#091024] border border-[#d4af37]/30 text-[10px] font-mono text-[#d4af37] z-20 shadow-md">
-        <Radio className="w-3 h-3 animate-pulse text-emerald-400" />
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 hidden md:flex items-center gap-2 px-2.5 py-1 rounded-md bg-white border border-[#d4af37]/40 text-[10px] font-mono text-[#997c1f] z-20 shadow-sm">
+        <Radio className="w-3 h-3 animate-pulse text-emerald-600" />
         <span className="font-bold tracking-wider">LIVE TICKER</span>
       </div>
 
@@ -51,10 +51,10 @@ export default function MarketTicker() {
           return (
             <div
               key={`${asset.id}-${index}`}
-              className="flex items-center gap-2.5 px-6 border-r border-[#15243e]/80 text-xs font-mono"
+              className="flex items-center gap-2.5 px-6 border-r border-slate-200 text-xs font-mono"
             >
-              <span className="text-slate-300 font-bold tracking-wider">{asset.symbol}</span>
-              <span className="text-white font-medium">
+              <span className="text-slate-900 font-bold tracking-wider">{asset.symbol}</span>
+              <span className="text-slate-700 font-medium">
                 {asset.currency}
                 {asset.price.toLocaleString("en-IN", {
                   minimumFractionDigits: 2,
@@ -63,7 +63,7 @@ export default function MarketTicker() {
               </span>
               <div
                 className={`flex items-center gap-0.5 font-bold ${
-                  isPositive ? "text-emerald-400" : "text-rose-400"
+                  isPositive ? "text-emerald-600" : "text-rose-600"
                 }`}
               >
                 {isPositive ? (

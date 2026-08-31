@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 import { BRAND_CONFIG, NAV_LINKS } from "@/lib/constants";
 import {
@@ -22,7 +23,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#15243e]">
           {/* Brand & Mission (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <BrandLogo size="md" showTagline={true} />
+            <BrandLogo size="md" showTagline={true} theme="dark" />
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light mt-4">
               Delivering institutional-grade market intelligence, quantitative price geometry, and objective research across Indian equity indices, sectoral equities, and global commodities.
             </p>
@@ -69,12 +70,12 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               {NAV_LINKS.map((link) => (
                 <li key={link.name}>
-                  <a
+                  <Link
                     href={link.href}
                     className="hover:text-[#d4af37] transition-colors flex items-center gap-1.5"
                   >
                     <span>{link.name}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

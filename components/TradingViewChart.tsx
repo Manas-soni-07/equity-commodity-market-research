@@ -63,14 +63,14 @@ export default function TradingViewChart({
       width: container.clientWidth,
       height: height,
       layout: {
-        background: { type: ColorType.Solid, color: "#060d1d" },
-        textColor: "#94a3b8",
+        background: { type: ColorType.Solid, color: "#ffffff" },
+        textColor: "#475569",
         fontSize: 11,
         fontFamily: "'Geist Mono', monospace, sans-serif",
       },
       grid: {
-        vertLines: { color: "rgba(212, 175, 55, 0.05)" },
-        horzLines: { color: "rgba(212, 175, 55, 0.05)" },
+        vertLines: { color: "rgba(226, 232, 240, 0.8)" },
+        horzLines: { color: "rgba(226, 232, 240, 0.8)" },
       },
       crosshair: {
         mode: 1,
@@ -78,24 +78,24 @@ export default function TradingViewChart({
           color: "#d4af37",
           width: 1,
           style: 3,
-          labelBackgroundColor: "#1e293b",
+          labelBackgroundColor: "#0f172a",
         },
         horzLine: {
           color: "#d4af37",
           width: 1,
           style: 3,
-          labelBackgroundColor: "#1e293b",
+          labelBackgroundColor: "#0f172a",
         },
       },
       rightPriceScale: {
-        borderColor: "rgba(212, 175, 55, 0.15)",
+        borderColor: "rgba(203, 213, 225, 0.9)",
         scaleMargins: {
           top: 0.1,
           bottom: showVolume ? 0.22 : 0.1,
         },
       },
       timeScale: {
-        borderColor: "rgba(212, 175, 55, 0.15)",
+        borderColor: "rgba(203, 213, 225, 0.9)",
         timeVisible: true,
         secondsVisible: false,
       },
@@ -127,7 +127,7 @@ export default function TradingViewChart({
       seriesRef.current = candleSeries;
     } else {
       const areaSeries = chart.addSeries(AreaSeries, {
-        topColor: "rgba(212, 175, 55, 0.4)",
+        topColor: "rgba(212, 175, 55, 0.25)",
         bottomColor: "rgba(212, 175, 55, 0.01)",
         lineColor: "#d4af37",
         lineWidth: 2,
@@ -143,7 +143,7 @@ export default function TradingViewChart({
     // Add Volume Histogram if enabled
     if (showVolume) {
       const volumeSeries = chart.addSeries(HistogramSeries, {
-        color: "#1e3a8a",
+        color: "#93c5fd",
         priceFormat: {
           type: "volume",
         },
@@ -160,7 +160,7 @@ export default function TradingViewChart({
       const volumeData = data.map((d) => ({
         time: (typeof d.time === "number" ? d.time : Math.floor(new Date(d.time).getTime() / 1000)) as UTCTimestamp,
         value: d.volume || 1000,
-        color: d.close >= d.open ? "rgba(16, 185, 129, 0.35)" : "rgba(244, 63, 94, 0.35)",
+        color: d.close >= d.open ? "rgba(16, 185, 129, 0.45)" : "rgba(244, 63, 94, 0.45)",
       }));
 
       volumeSeries.setData(volumeData);
@@ -170,7 +170,7 @@ export default function TradingViewChart({
     // Add SMA 20-period overlay if enabled
     if (showSma && data.length > 20) {
       const smaSeries = chart.addSeries(LineSeries, {
-        color: "#f3e5ab",
+        color: "#b89628",
         lineWidth: 2,
         title: "SMA 20",
       });
@@ -247,51 +247,51 @@ export default function TradingViewChart({
   const latestBar = data && data.length > 0 ? data[data.length - 1] : null;
 
   return (
-    <div className="relative w-full rounded-xl overflow-hidden bg-[#060d1d] border border-[#15243e]">
+    <div className="relative w-full rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
       {/* Live Chart Header Status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#091024]/90 border-b border-[#15243e] text-xs font-mono">
-        <div className="flex items-center gap-4 text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-mono">
+        <div className="flex items-center gap-4 text-slate-700">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-emerald-400 font-semibold uppercase tracking-wider">TradingView Engine</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-emerald-700 font-semibold uppercase tracking-wider">TradingView Engine</span>
           </div>
 
           {hoverData ? (
-            <div className="flex flex-wrap items-center gap-3 text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 text-slate-600">
               <span>
-                O: <span className="text-white font-bold">{currencySymbol}{hoverData.open?.toFixed(2)}</span>
+                O: <span className="text-slate-900 font-bold">{currencySymbol}{hoverData.open?.toFixed(2)}</span>
               </span>
               <span>
-                H: <span className="text-emerald-400 font-bold">{currencySymbol}{hoverData.high?.toFixed(2)}</span>
+                H: <span className="text-emerald-600 font-bold">{currencySymbol}{hoverData.high?.toFixed(2)}</span>
               </span>
               <span>
-                L: <span className="text-rose-400 font-bold">{currencySymbol}{hoverData.low?.toFixed(2)}</span>
+                L: <span className="text-rose-600 font-bold">{currencySymbol}{hoverData.low?.toFixed(2)}</span>
               </span>
               <span>
-                C: <span className="text-white font-bold">{currencySymbol}{hoverData.close?.toFixed(2)}</span>
+                C: <span className="text-slate-900 font-bold">{currencySymbol}{hoverData.close?.toFixed(2)}</span>
               </span>
             </div>
           ) : latestBar ? (
-            <div className="flex flex-wrap items-center gap-3 text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 text-slate-600">
               <span>
-                O: <span className="text-white font-medium">{currencySymbol}{latestBar.open?.toFixed(2)}</span>
+                O: <span className="text-slate-900 font-medium">{currencySymbol}{latestBar.open?.toFixed(2)}</span>
               </span>
               <span>
-                H: <span className="text-emerald-400 font-medium">{currencySymbol}{latestBar.high?.toFixed(2)}</span>
+                H: <span className="text-emerald-600 font-medium">{currencySymbol}{latestBar.high?.toFixed(2)}</span>
               </span>
               <span>
-                L: <span className="text-rose-400 font-medium">{currencySymbol}{latestBar.low?.toFixed(2)}</span>
+                L: <span className="text-rose-600 font-medium">{currencySymbol}{latestBar.low?.toFixed(2)}</span>
               </span>
               <span>
-                C: <span className="text-white font-medium">{currencySymbol}{latestBar.close?.toFixed(2)}</span>
+                C: <span className="text-slate-900 font-medium">{currencySymbol}{latestBar.close?.toFixed(2)}</span>
               </span>
             </div>
           ) : null}
         </div>
 
         {showSma && (
-          <div className="flex items-center gap-2 text-[11px] text-[#f3e5ab]">
-            <span className="inline-block w-3 h-0.5 bg-[#f3e5ab]" />
+          <div className="flex items-center gap-2 text-[11px] text-[#997c1f] font-medium">
+            <span className="inline-block w-3 h-0.5 bg-[#b89628]" />
             <span>SMA 20 Trendline</span>
           </div>
         )}

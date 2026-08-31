@@ -74,12 +74,12 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
           strokeWidth="2.5"
           strokeLinecap="round"
           initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.7 }}
+          animate={{ pathLength: 1, opacity: 0.85 }}
           transition={{ duration: 2.4, ease: "easeInOut", delay: 0.4 }}
         />
         <motion.path
           d="M-50 600 C 220 670, 400 520, 600 580 C 800 640, 950 450, 1200 470 C 1350 490, 1420 320, 1500 300"
-          stroke="rgba(212, 175, 55, 0.15)"
+          stroke="rgba(212, 175, 55, 0.25)"
           strokeWidth="1"
           strokeDasharray="6 6"
           initial={{ pathLength: 0 }}
@@ -88,10 +88,10 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
         />
         <defs>
           <linearGradient id="heroGoldPath" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0b1b3d" stopOpacity="0" />
-            <stop offset="25%" stopColor="#d4af37" stopOpacity="0.4" />
-            <stop offset="60%" stopColor="#f3e5ab" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#d4af37" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#1e3a8a" stopOpacity="0.1" />
+            <stop offset="25%" stopColor="#d4af37" stopOpacity="0.6" />
+            <stop offset="60%" stopColor="#b89628" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#d4af37" stopOpacity="0.2" />
           </linearGradient>
         </defs>
       </svg>
@@ -103,26 +103,14 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
         animate="visible"
         className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center"
       >
-        {/* Prominent Scaled Brand Badge */}
-        <motion.div variants={itemFadeUp} className="mb-6">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0b1528]/80 border border-[#d4af37]/40 shadow-xl shadow-[#d4af37]/10 backdrop-blur-xl group hover:border-[#d4af37] transition-all duration-300">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4af37] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#d4af37]" />
-            </span>
-            <span className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.2em] text-amber-200">
-              INSTITUTIONAL MARKET RESEARCH & ANALYSIS
-            </span>
-          </div>
-        </motion.div>
+        
+
 
         {/* Large Prominent Hero Brand Emblem & Name */}
-        <motion.div variants={itemFadeUp} className="mb-8 scale-105 sm:scale-110">
-          <BrandLogo size="lg" showTagline={true} />
-        </motion.div>
+     
 
         {/* Animated Word-By-Word Heading */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6 max-w-4xl">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-6 max-w-4xl">
           {headingWords.map((word, index) => {
             const isGold = word === "BETTER" || word === "DECISIONS.";
             return (
@@ -130,7 +118,7 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
                 key={index}
                 variants={wordVariants}
                 className={`inline-block mr-2.5 sm:mr-4 ${
-                  isGold ? "gold-gradient-text drop-shadow-[0_4px_25px_rgba(212,175,55,0.35)]" : "text-white"
+                  isGold ? "gold-gradient-text drop-shadow-[0_4px_20px_rgba(212,175,55,0.25)]" : "text-slate-900"
                 }`}
               >
                 {word}
@@ -142,9 +130,9 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
         {/* Subheading */}
         <motion.p
           variants={itemFadeUp}
-          className="text-lg sm:text-xl md:text-2xl text-slate-300 max-w-3xl leading-relaxed mb-10 font-light"
+          className="text-lg sm:text-xl md:text-2xl text-slate-600 max-w-3xl leading-relaxed mb-10 font-light"
         >
-          <span className="text-white font-medium">Equity & Commodity Market Research</span> delivers research-driven market analysis, technical insights and actionable market intelligence.
+          <span className="text-slate-900 font-semibold">Equity & Commodity Market Research</span> delivers research-driven market analysis, technical insights and actionable market intelligence.
         </motion.p>
 
         {/* CTAs with Magnetic Hover & Shimmer Animation */}
@@ -154,7 +142,7 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
         >
           <a
             href="#research"
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 gold-glow-button flex items-center justify-center gap-2 group cursor-pointer"
+            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 gold-glow-button flex items-center justify-center gap-2 group cursor-pointer shadow-md"
           >
             <span>Explore Market Research</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -162,7 +150,7 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
 
           <button
             onClick={onOpenConsultation}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#091024]/90 border border-[#d4af37]/40 text-amber-200 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-[#0e1b38] hover:border-[#d4af37] hover:scale-105 backdrop-blur-xl flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white border-2 border-[#d4af37]/60 text-slate-900 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-slate-50 hover:border-[#d4af37] hover:scale-105 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
           >
             <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
             <span>Get Research Access</span>
@@ -172,38 +160,38 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
         {/* Floating Key Technical Value Pillars */}
         <motion.div
           variants={itemFadeUp}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full mt-14 pt-8 border-t border-[#15243e]/80"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full mt-14 pt-8 border-t border-slate-200"
         >
-          <div className="p-3 sm:p-4 rounded-xl bg-[#060d1d]/80 border border-[#15243e] backdrop-blur-md text-left">
+          <div className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
             <div className="flex items-center gap-2 text-[#d4af37] mb-1">
               <BarChart2 className="w-4 h-4" />
-              <span className="text-xs font-mono font-bold text-slate-200">Equity Indices</span>
+              <span className="text-xs font-mono font-bold text-slate-900">Equity Indices</span>
             </div>
-            <p className="text-[11px] text-slate-400">Nifty 50, Bank Nifty & Sectoral Scrips</p>
+            <p className="text-[11px] text-slate-500">Nifty 50, Bank Nifty & Sectoral Scrips</p>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-xl bg-[#060d1d]/80 border border-[#15243e] backdrop-blur-md text-left">
+          <div className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
             <div className="flex items-center gap-2 text-[#d4af37] mb-1">
               <Zap className="w-4 h-4" />
-              <span className="text-xs font-mono font-bold text-slate-200">MCX Bullion & Energy</span>
+              <span className="text-xs font-mono font-bold text-slate-900">MCX Bullion & Energy</span>
             </div>
-            <p className="text-[11px] text-slate-400">Gold, Silver, Crude & Natural Gas</p>
+            <p className="text-[11px] text-slate-500">Gold, Silver, Crude & Natural Gas</p>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-xl bg-[#060d1d]/80 border border-[#15243e] backdrop-blur-md text-left">
+          <div className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
             <div className="flex items-center gap-2 text-[#d4af37] mb-1">
               <Activity className="w-4 h-4" />
-              <span className="text-xs font-mono font-bold text-slate-200">Price Action & Levels</span>
+              <span className="text-xs font-mono font-bold text-slate-900">Price Action & Levels</span>
             </div>
-            <p className="text-[11px] text-slate-400">Harmonics, Order Flow & Pivot Points</p>
+            <p className="text-[11px] text-slate-500">Harmonics, Order Flow & Pivot Points</p>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-xl bg-[#060d1d]/80 border border-[#15243e] backdrop-blur-md text-left">
+          <div className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
             <div className="flex items-center gap-2 text-[#d4af37] mb-1">
               <Layers className="w-4 h-4" />
-              <span className="text-xs font-mono font-bold text-slate-200">Zero Noise</span>
+              <span className="text-xs font-mono font-bold text-slate-900">Zero Noise</span>
             </div>
-            <p className="text-[11px] text-slate-400">Pure Institutional Risk-Reward Focus</p>
+            <p className="text-[11px] text-slate-500">Pure Institutional Risk-Reward Focus</p>
           </div>
         </motion.div>
       </motion.div>

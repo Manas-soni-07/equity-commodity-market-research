@@ -33,7 +33,7 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#030712] text-slate-100 selection:bg-[#d4af37] selection:text-slate-950 overflow-x-hidden font-sans">
+    <main className="relative min-h-screen bg-white text-slate-900 selection:bg-[#d4af37]/30 selection:text-slate-950 overflow-x-hidden font-sans">
       {/* Background dynamic canvas grid and financial particles */}
       <BackgroundGrid />
 

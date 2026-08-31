@@ -2,20 +2,16 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import BrandLogo from "./BrandLogo";
 import { NAV_LINKS } from "@/lib/constants";
 import {
   Menu,
   X,
-  Radio,
   ArrowRight,
   ShieldCheck,
-  Sparkles,
-  PhoneCall,
-  Activity,
   ChevronRight,
-  TrendingUp,
 } from "lucide-react";
 
 interface NavbarProps {
@@ -23,27 +19,15 @@ interface NavbarProps {
 }
 
 export default function Navbar({ onOpenConsultation }: NavbarProps) {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const [timeString, setTimeString] = useState<string>("");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-
-      // Simple active section detection
-      const sections = ["hero", "live-markets", "market-pulse", "research", "insights", "terminal", "process", "contact"];
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
-            setActiveSection(sectionId === "hero" ? "home" : sectionId);
-            break;
-          }
-        }
-      }
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -72,72 +56,78 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#030712]/90 backdrop-blur-2xl border-b border-[#d4af37]/25 py-2.5 shadow-2xl shadow-black/80"
-            : "bg-[#030712]/40 backdrop-blur-md border-b border-white/5 py-4"
+            ? "bg-white/95 backdrop-blur-2xl border-b border-[#d4af37]/30 py-2.5 shadow-md shadow-slate-200/50"
+            : "bg-white/80 backdrop-blur-md border-b border-slate-200/80 py-4 shadow-sm"
         }`}
       >
         {/* Top Gold Subtle Ambient Line */}
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/60 to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#d4af37]/70 to-transparent pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Brand Logo with Official brandlogo.png */}
+          {/* Logo */}
           <div className="flex items-center">
             <BrandLogo size="md" showTagline={true} />
           </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 bg-[#060d1d]/80 border border-[#15243e] p-1.5 rounded-full backdrop-blur-xl shadow-inner">
+          {/* Desktop Navigation Links: Logo | Home | Services | About | Pricing | Contact | Career | Blog | CTA */}
+          <nav
+            onMouseLeave={() => setHoveredPath(null)}
+            className="hidden lg:flex items-center gap-1 bg-slate-100/90 border border-slate-200/90 p-1.5 rounded-full backdrop-blur-xl shadow-inner relative"
+          >
             {NAV_LINKS.map((link) => {
-              const linkKey = link.name.toLowerCase().replace(" ", "-");
               const isActive =
-                activeSection === linkKey ||
-                (linkKey === "home" && activeSection === "hero") ||
-                (linkKey === "markets" && activeSection === "live-markets") ||
-                (linkKey === "methodology" && activeSection === "process");
+                pathname === link.href ||
+                (link.href !== "/" && pathname?.startsWith(link.href));
+
+              const isHovered = hoveredPath === link.href;
 
               return (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
+                  onMouseEnter={() => setHoveredPath(link.href)}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer flex items-center justify-center ${
                     isActive
-                      ? "bg-gradient-to-r from-[#d4af37] to-[#aa8218] text-slate-950 shadow-md shadow-[#d4af37]/20"
-                      : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                      ? "text-slate-950 font-extrabold"
+                      : "text-slate-700 hover:text-slate-950"
                   }`}
                 >
-                  <span>{link.name}</span>
-                </a>
+                  {/* Active background gradient pill */}
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] shadow-md shadow-[#d4af37]/30"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+
+                  {/* Hover glow animation */}
+                  {isHovered && !isActive && (
+                    <motion.span
+                      layoutId="navbar-hover-glow"
+                      className="absolute inset-0 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 shadow-[0_0_12px_rgba(212,175,55,0.25)]"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                    />
+                  )}
+
+                  {/* Subtle Gold Underline / Glow Animation on Hover */}
+                  <span
+                    className={`absolute -bottom-0.5 left-2 right-2 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#d4af37] to-transparent transition-all duration-300 ${
+                      !isActive && isHovered
+                        ? "opacity-100 scale-x-100 shadow-[0_0_8px_#d4af37]"
+                        : "opacity-0 scale-x-0"
+                    }`}
+                  />
+
+                  <span className="relative z-10">{link.name}</span>
+                </Link>
               );
             })}
           </nav>
 
-          {/* Right Status Indicators & Primary Action Button */}
-          <div className="hidden sm:flex items-center gap-3">
-            {/* Live Feed Market Beacon */}
-            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#091024] border border-[#d4af37]/30 text-[11px] font-mono text-slate-300 shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
-              <span className="text-emerald-400 font-bold tracking-wider">NSE • MCX LIVE</span>
-              {timeString && (
-                <>
-                  <span className="text-slate-600">|</span>
-                  <span className="text-amber-200/90 font-medium">{timeString} IST</span>
-                </>
-              )}
-            </div>
-
-            {/* Direct Consultation / Get Research CTA Button */}
-            <button
-              onClick={onOpenConsultation}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-xs font-mono uppercase tracking-wider transition-all duration-300 hover:scale-105 gold-glow-button flex items-center gap-1.5 cursor-pointer shadow-lg active:scale-95"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-slate-950" />
-              <span>Get Research</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
 
           {/* Mobile Menu Hamburger Button */}
           <div className="flex items-center gap-2 lg:hidden">
@@ -150,10 +140,10 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-[#091024] border border-[#15243e] text-slate-300 hover:text-white hover:border-[#d4af37]/50 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-950 hover:border-[#d4af37]/50 transition-colors cursor-pointer"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-[#d4af37]" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#b89628]" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -167,36 +157,51 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 top-[65px] z-40 bg-[#030712]/98 backdrop-blur-2xl border-b border-[#d4af37]/30 p-6 lg:hidden flex flex-col justify-between overflow-y-auto"
+            className="fixed inset-0 top-[65px] z-40 bg-white/98 backdrop-blur-2xl border-b border-slate-200 p-6 lg:hidden flex flex-col justify-between overflow-y-auto"
           >
             <div className="space-y-6">
               {/* Brand Header In Drawer */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#091024] to-[#0e1b38] border border-[#d4af37]/30 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 via-amber-50/30 to-blue-50/40 border border-[#d4af37]/30 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-[#d4af37] uppercase tracking-widest block mb-0.5">
+                  <span className="text-[10px] font-mono font-bold text-[#997c1f] uppercase tracking-widest block mb-0.5">
                     INSTITUTIONAL TERMINAL
                   </span>
-                  <span className="text-xs text-slate-300">Strategy • Analysis • Insight</span>
                 </div>
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-400 font-bold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-300 text-[10px] font-mono text-emerald-700 font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                   LIVE
                 </div>
               </div>
 
-              {/* Navigation Links */}
+              {/* Mobile Navigation Links: ONLY Home, Services, About, Pricing, Contact, Career, Blog */}
               <div className="flex flex-col space-y-2">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="px-4 py-3 rounded-xl bg-[#060d1d] border border-[#15243e] text-base font-bold font-sans text-white hover:text-[#d4af37] hover:border-[#d4af37]/50 transition-all flex items-center justify-between group"
-                  >
-                    <span>{link.name}</span>
-                    <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[#d4af37] transition-colors" />
-                  </a>
-                ))}
+                {NAV_LINKS.map((link) => {
+                  const isActive =
+                    pathname === link.href ||
+                    (link.href !== "/" && pathname?.startsWith(link.href));
+
+                  return (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`px-4 py-3 rounded-xl border transition-all flex items-center justify-between group ${
+                        isActive
+                          ? "bg-amber-50/50 border-[#d4af37] text-[#997c1f] font-bold shadow-sm"
+                          : "bg-slate-50 border-slate-200 text-slate-800 hover:text-[#b89628] hover:border-[#d4af37]/50"
+                      }`}
+                    >
+                      <span className="text-base font-bold font-sans tracking-wide">
+                        {link.name}
+                      </span>
+                      <ChevronRight
+                        className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${
+                          isActive ? "text-[#b89628]" : "text-slate-400 group-hover:text-[#b89628]"
+                        }`}
+                      />
+                    </Link>
+                  );
+                })}
               </div>
             </div>
 
@@ -207,14 +212,14 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   setMobileMenuOpen(false);
                   onOpenConsultation();
                 }}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase font-mono shadow-xl flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase font-mono shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Get Research Access</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <div className="p-3 rounded-xl bg-[#091024] border border-[#15243e] text-center text-xs font-mono text-slate-400">
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs font-mono text-slate-600">
                 Institutional Research Desk • Mumbai BKC
               </div>
             </div>

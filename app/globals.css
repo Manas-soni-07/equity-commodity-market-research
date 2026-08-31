@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #040814;
-  --foreground: #f1f5f9;
+  --background: #ffffff;
+  --foreground: #0f172a;
   
   /* Brand Theme Colors */
-  --navy-deep: #030712;
-  --navy-dark: #060d1d;
-  --navy-card: #0b1528;
-  --navy-border: #15243e;
+  --navy-deep: #0a192f;
+  --navy-dark: #0f172a;
+  --navy-card: #ffffff;
+  --navy-border: #e2e8f0;
   --navy-accent: #1e3a8a;
   
   /* Luxury Metallic Gold */
   --gold-primary: #d4af37;
-  --gold-champagne: #f3e5ab;
+  --gold-champagne: #c59b27;
   --gold-dark: #997c1f;
-  --gold-glow: rgba(212, 175, 55, 0.25);
+  --gold-glow: rgba(212, 175, 55, 0.2);
   
   /* Market Action Indicators */
   --market-green: #10b981;
@@ -24,17 +24,17 @@
 
 @layer base {
   * {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(226, 232, 240, 0.8);
   }
   
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
   
   body {
-    background-color: #030712;
-    color: #f1f5f9;
+    background-color: #ffffff;
+    color: #0f172a;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
   }
@@ -45,10 +45,10 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #030712;
+    background: #f8fafc;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #cbd5e1;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -58,19 +58,19 @@
 
 /* Luxury Gold & Metallic Gradients */
 .gold-gradient-text {
-  background: linear-gradient(135deg, #fff2cc 0%, #d4af37 50%, #aa8218 100%);
+  background: linear-gradient(135deg, #b89628 0%, #d4af37 40%, #997c1f 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-champagne-gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #f3e5ab 40%, #d4af37 100%);
+  background: linear-gradient(135deg, #0a192f 0%, #b89628 50%, #d4af37 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .silver-gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #475569 50%, #64748b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -80,56 +80,56 @@
 }
 
 .bg-navy-gradient {
-  background: radial-gradient(circle at 50% 0%, #0e1b36 0%, #060d1f 50%, #030712 100%);
+  background: radial-gradient(circle at 50% 0%, #f8fafc 0%, #f1f5f9 50%, #ffffff 100%);
 }
 
 .bg-terminal-mesh {
   background-image: 
-    linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .bg-fine-grid {
   background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .gold-glow-box {
-  box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 4px 25px -2px rgba(212, 175, 55, 0.15), 0 0 1px rgba(212, 175, 55, 0.3);
 }
 
 .gold-glow-button {
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 .gold-glow-button:hover {
-  box-shadow: 0 0 30px rgba(212, 175, 55, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 28px rgba(212, 175, 55, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
 .terminal-card {
-  background: rgba(9, 16, 32, 0.75);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.12);
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .terminal-card:hover {
-  border-color: rgba(212, 175, 55, 0.35);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08), 0 0 15px rgba(212, 175, 55, 0.15);
   transform: translateY(-2px);
 }
 
 @keyframes pulseSlow {
-  0%, 100% { opacity: 0.2; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.05); }
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.03); }
 }
 
 @keyframes floatCandle {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
 
 @keyframes scanLine {

@@ -11,6 +11,7 @@ interface BrandLogoProps {
   className?: string;
   isLink?: boolean;
   variant?: "image-full" | "emblem-with-text" | "image-only";
+  theme?: "light" | "dark";
 }
 
 export default function BrandLogo({
@@ -20,6 +21,7 @@ export default function BrandLogo({
   className = "",
   isLink = true,
   variant = "emblem-with-text",
+  theme = "light",
 }: BrandLogoProps) {
   // Dimensions for the brandlogo.png image
   const imageDimensions = {
@@ -54,14 +56,14 @@ export default function BrandLogo({
         <div className="absolute inset-0 bg-[#d4af37]/20 rounded-2xl blur-xl scale-95 group-hover:scale-105 transition-all duration-500 pointer-events-none" />
         
         {/* Official Brand Logo */}
-        <div className="relative z-10 overflow-hidden rounded-2xl border border-[#d4af37]/40 bg-[#060d1d]/90 p-2 sm:p-3 shadow-2xl shadow-black/80 group-hover:border-[#d4af37] transition-all duration-300">
+        <div className="relative z-10 overflow-hidden rounded-2xl border border-[#d4af37]/40 bg-white p-2 sm:p-3 shadow-xl group-hover:border-[#d4af37] transition-all duration-300">
           <Image
             src="/logo/brandlogo.png"
             alt="Equity & Commodity Market Research - Strategy Analysis Insight"
             width={480}
             height={270}
             priority
-            className="w-full max-w-sm sm:max-w-md md:max-w-lg h-auto object-contain rounded-xl drop-shadow-[0_10px_25px_rgba(212,175,55,0.25)]"
+            className="w-full max-w-sm sm:max-w-md md:max-w-lg h-auto object-contain rounded-xl drop-shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
           />
         </div>
       </div>
@@ -70,7 +72,7 @@ export default function BrandLogo({
     if (!isLink) return FullImageContent;
 
     return (
-      <Link href="#hero" className="inline-block focus:outline-none focus:ring-1 focus:ring-[#d4af37]/50 rounded-2xl">
+      <Link href="/" className="inline-block focus:outline-none focus:ring-1 focus:ring-[#d4af37]/50 rounded-2xl">
         {FullImageContent}
       </Link>
     );
@@ -81,7 +83,7 @@ export default function BrandLogo({
     const ImageOnlyContent = (
       <div className={`relative ${imageDimensions[size].class} shrink-0 group ${className}`}>
         <div className="absolute inset-0 bg-[#d4af37]/25 rounded-xl blur-md group-hover:bg-[#d4af37]/45 transition-all duration-300" />
-        <div className="relative z-10 w-full h-full rounded-xl overflow-hidden border border-[#d4af37]/40 bg-[#060d1d] flex items-center justify-center p-0.5 shadow-md">
+        <div className="relative z-10 w-full h-full rounded-xl overflow-hidden border border-[#d4af37]/40 bg-[#0a192f] flex items-center justify-center p-0.5 shadow-md">
           <Image
             src="/logo/brandlogo.png"
             alt="Logo"
@@ -97,22 +99,24 @@ export default function BrandLogo({
     if (!isLink) return ImageOnlyContent;
 
     return (
-      <Link href="#hero" className="inline-block focus:outline-none">
+      <Link href="/" className="inline-block focus:outline-none">
         {ImageOnlyContent}
       </Link>
     );
   }
 
   // Default: Emblem with High-Resolution Brand Typography
+  const isDarkTheme = theme === "dark";
+
   const LogoContent = (
     <div className={`flex items-center gap-3 select-none group ${className}`}>
       {/* Official Brand Logo Icon container with gold glow */}
       <div className={`relative ${imageDimensions[size].class} shrink-0 flex items-center justify-center`}>
         {/* Glow */}
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-[#d4af37]/40 to-[#f3e5ab]/30 rounded-xl blur-sm group-hover:from-[#d4af37]/60 group-hover:to-[#f3e5ab]/50 transition-all duration-300 opacity-80" />
+        <div className="absolute -inset-0.5 bg-gradient-to-r from-[#d4af37]/40 to-[#c59b27]/30 rounded-xl blur-sm group-hover:from-[#d4af37]/60 group-hover:to-[#c59b27]/50 transition-all duration-300 opacity-80" />
 
         {/* Logo Image in Framed Luxury Badge */}
-        <div className="relative z-10 w-full h-full rounded-xl overflow-hidden border border-[#d4af37]/50 bg-gradient-to-b from-[#0e1b38] to-[#040814] flex items-center justify-center p-1 shadow-lg shadow-black/60 group-hover:border-[#d4af37] transition-all duration-300">
+        <div className="relative z-10 w-full h-full rounded-xl overflow-hidden border border-[#d4af37]/50 bg-gradient-to-b from-[#0a192f] to-[#040814] flex items-center justify-center p-1 shadow-md shadow-slate-950/20 group-hover:border-[#d4af37] transition-all duration-300">
           <Image
             src="/logo/brandlogo.png"
             alt="Equity & Commodity Market Research"
@@ -127,15 +131,19 @@ export default function BrandLogo({
       {/* Brand Name Typography */}
       <div className="flex flex-col justify-center">
         <span
-          className={`font-extrabold font-sans ${titleSizes[size]} text-white uppercase tracking-wider group-hover:text-amber-100 transition-colors duration-300 leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]`}
+          className={`font-extrabold font-sans ${titleSizes[size]} uppercase tracking-wider transition-colors duration-300 leading-tight ${
+            isDarkTheme ? "text-white group-hover:text-amber-100" : "text-[#0a192f] group-hover:text-slate-950"
+          }`}
         >
-          <span className="text-white">EQUITY & COMMODITY</span>{" "}
+          <span>EQUITY & COMMODITY</span>{" "}
           <span className="gold-gradient-text font-bold">MARKET RESEARCH</span>
         </span>
 
         {showTagline && (
           <span
-            className={`font-bold uppercase ${taglineSizes[size]} text-amber-200/90 tracking-[0.25em] mt-0.5 flex items-center gap-1.5 font-mono drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]`}
+            className={`font-bold uppercase ${taglineSizes[size]} tracking-[0.25em] mt-0.5 flex items-center gap-1.5 font-mono ${
+              isDarkTheme ? "text-amber-200/90" : "text-[#997c1f]"
+            }`}
           >
             <span>STRATEGY</span>
             <span className="text-[#d4af37] text-[6px]">•</span>
@@ -153,7 +161,7 @@ export default function BrandLogo({
   }
 
   return (
-    <Link href="#hero" className="inline-block focus:outline-none focus:ring-1 focus:ring-[#d4af37]/50 rounded-xl">
+    <Link href="/" className="inline-block focus:outline-none focus:ring-1 focus:ring-[#d4af37]/50 rounded-xl">
       {LogoContent}
     </Link>
   );

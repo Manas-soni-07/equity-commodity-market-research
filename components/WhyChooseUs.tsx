@@ -15,10 +15,10 @@ export default function WhyChooseUs() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1e3a8a]/20 border border-[#d4af37]/30"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-[#d4af37]/40 shadow-sm"
           >
             <Shield className="w-3.5 h-3.5 text-[#d4af37]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#997c1f]">
               Institutional Edge
             </span>
           </motion.div>
@@ -28,7 +28,7 @@ export default function WhyChooseUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight"
           >
             RESEARCH BUILT AROUND <span className="gold-gradient-text">THE MARKET.</span>
           </motion.h2>
@@ -38,22 +38,22 @@ export default function WhyChooseUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-slate-300 text-sm sm:text-base leading-relaxed font-light"
+            className="text-slate-600 text-sm sm:text-base leading-relaxed font-light"
           >
             We eliminate retail noise and speculative hype. Our research is architected on mathematical price geometry, multi-exchange liquidity patterns, and strict risk-first framework.
           </motion.p>
 
-          <div className="p-4 rounded-xl bg-[#091024]/80 border border-[#15243e] space-y-2 text-xs font-mono text-slate-300">
-            <div className="flex items-center gap-2 text-emerald-400">
-              <CheckCircle className="w-4 h-4 shrink-0" />
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs font-mono text-slate-700">
+            <div className="flex items-center gap-2 text-emerald-700 font-medium">
+              <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
               <span>Multi-Timeframe Trend Invalidation Rules</span>
             </div>
-            <div className="flex items-center gap-2 text-emerald-400">
-              <CheckCircle className="w-4 h-4 shrink-0" />
+            <div className="flex items-center gap-2 text-emerald-700 font-medium">
+              <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
               <span>Zero Ambiguous Signals or Subjective Bias</span>
             </div>
-            <div className="flex items-center gap-2 text-emerald-400">
-              <CheckCircle className="w-4 h-4 shrink-0" />
+            <div className="flex items-center gap-2 text-emerald-700 font-medium">
+              <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
               <span>Strict Focus on Risk/Reward Asymmetry</span>
             </div>
           </div>
@@ -69,19 +69,19 @@ export default function WhyChooseUs() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.12 }}
               whileHover={{ x: 6 }}
-              className="p-6 rounded-2xl bg-[#091024]/80 border border-[#15243e] hover:border-[#d4af37]/50 transition-all duration-300 flex items-start gap-6 group"
+              className="p-6 rounded-3xl bg-white border border-slate-200 hover:border-[#d4af37]/50 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-6 group"
             >
               {/* Metallic Gold Number */}
-              <div className="text-3xl sm:text-4xl font-extrabold font-mono text-[#d4af37]/60 group-hover:text-[#d4af37] transition-colors shrink-0">
+              <div className="text-3xl sm:text-4xl font-extrabold font-mono text-[#d4af37] group-hover:scale-105 transition-transform shrink-0">
                 {item.number}
               </div>
 
               {/* Text */}
               <div>
-                <h3 className="text-lg sm:text-xl font-bold font-sans text-white group-hover:text-amber-100 transition-colors mb-2">
+                <h3 className="text-lg sm:text-xl font-bold font-sans text-slate-900 group-hover:text-slate-950 transition-colors mb-2">
                   {item.title}
                 </h3>
-                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-light">
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
                   {item.description}
                 </p>
               </div>

@@ -44,27 +44,27 @@ export default function CTA({ onOpenConsultation }: CTAProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="relative z-10 rounded-3xl bg-gradient-to-b from-[#0e1b38]/90 via-[#081023]/95 to-[#030712] border border-[#d4af37]/40 p-8 sm:p-14 lg:p-20 text-center max-w-5xl mx-auto shadow-2xl backdrop-blur-2xl overflow-hidden"
+        className="relative z-10 rounded-3xl bg-gradient-to-br from-white via-slate-50 to-amber-50/40 border border-[#d4af37]/40 p-8 sm:p-14 lg:p-20 text-center max-w-5xl mx-auto shadow-2xl overflow-hidden"
       >
         {/* Glow center */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-[#d4af37]/15 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-[#d4af37]/10 blur-3xl rounded-full pointer-events-none" />
 
         {/* Brand Crest */}
         <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#060d1d] border border-[#d4af37]/30 text-xs font-mono text-amber-200">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#d4af37]/40 text-xs font-mono text-[#997c1f] shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
             INSTITUTIONAL GRADE RESEARCH ACCESS
           </div>
         </div>
 
         {/* Heading */}
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-6">
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
           READY TO UNDERSTAND <br />
           <span className="gold-gradient-text">THE MARKET BETTER?</span>
         </h2>
 
         {/* Subtext */}
-        <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+        <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10 font-light">
           Access research, analysis and market intelligence designed to help you stay ahead of market movements.
         </p>
 
@@ -72,7 +72,7 @@ export default function CTA({ onOpenConsultation }: CTAProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
           <button
             onClick={onOpenConsultation}
-            className="w-full sm:w-auto px-9 py-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 gold-glow-button flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+            className="w-full sm:w-auto px-9 py-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 gold-glow-button flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-95"
           >
             <span>Get Started</span>
             <ArrowRight className="w-4 h-4" />
@@ -80,7 +80,7 @@ export default function CTA({ onOpenConsultation }: CTAProps) {
 
           <button
             onClick={onOpenConsultation}
-            className="w-full sm:w-auto px-9 py-4 rounded-xl bg-[#060d1d] border border-[#d4af37]/40 text-amber-200 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-[#0e1b38] hover:border-[#d4af37] hover:scale-105 flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-9 py-4 rounded-xl bg-white border-2 border-[#d4af37]/60 text-slate-900 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-slate-50 hover:border-[#d4af37] hover:scale-105 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
           >
             <Mail className="w-4 h-4 text-[#d4af37]" />
             <span>Contact Research Team</span>
@@ -88,17 +88,17 @@ export default function CTA({ onOpenConsultation }: CTAProps) {
         </div>
 
         {/* Security & Risk Confidence Tag */}
-        <div className="flex flex-wrap items-center justify-center gap-6 mt-12 pt-8 border-t border-[#15243e] text-xs font-mono text-slate-400">
+        <div className="flex flex-wrap items-center justify-center gap-6 mt-12 pt-8 border-t border-slate-200 text-xs font-mono text-slate-600">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
             No Speculative Claims
           </span>
           <span className="flex items-center gap-1.5">
-            <Lock className="w-4 h-4 text-[#d4af37]" />
+            <Lock className="w-4 h-4 text-[#997c1f]" />
             Strict Data Confidentiality
           </span>
           <span className="flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-sky-400" />
+            <Sparkles className="w-4 h-4 text-blue-600" />
             Multi-Asset Analytical Framework
           </span>
         </div>

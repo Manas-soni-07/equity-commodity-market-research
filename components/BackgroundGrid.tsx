@@ -89,7 +89,7 @@ export default function BackgroundGrid() {
       ctx.lineWidth = 0.5;
       const gridSize = 48;
 
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.025)";
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.05)";
       for (let x = 0; x < width; x += gridSize) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -97,7 +97,7 @@ export default function BackgroundGrid() {
         ctx.stroke();
       }
 
-      ctx.strokeStyle = "rgba(30, 58, 138, 0.04)";
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.03)";
       for (let y = 0; y < height; y += gridSize) {
         ctx.beginPath();
         ctx.moveTo(0, y);
@@ -110,7 +110,7 @@ export default function BackgroundGrid() {
         c.y += Math.sin(time + c.x) * 0.15;
         const color = c.isBullish ? "rgba(16, 185, 129," : "rgba(212, 175, 55,";
         
-        ctx.strokeStyle = `${color} ${c.alpha * 0.8})`;
+        ctx.strokeStyle = `${color} ${c.alpha * 0.9})`;
         ctx.lineWidth = 1;
         // Upper wick
         ctx.beginPath();
@@ -125,14 +125,14 @@ export default function BackgroundGrid() {
         ctx.stroke();
 
         // Body
-        ctx.fillStyle = `${color} ${c.alpha})`;
+        ctx.fillStyle = `${color} ${c.alpha * 0.7})`;
         ctx.fillRect(c.x, c.y, c.w, c.h);
       });
 
       // 3. Draw flowing gold market trend line
       ctx.beginPath();
       ctx.lineWidth = 1.2;
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.09)";
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.14)";
       for (let x = 0; x < width; x += 15) {
         const y = height * 0.55 + Math.sin(x * 0.003 + time * 0.5) * 80 + Math.cos(x * 0.008) * 40;
         if (x === 0) ctx.moveTo(x, y);
@@ -155,8 +155,8 @@ export default function BackgroundGrid() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color === "#d4af37" 
-          ? `rgba(212, 175, 55, ${Math.max(0.05, currentAlpha)})`
-          : `rgba(56, 189, 248, ${Math.max(0.05, currentAlpha * 0.8)})`;
+          ? `rgba(212, 175, 55, ${Math.max(0.1, currentAlpha * 0.6)})`
+          : `rgba(37, 99, 235, ${Math.max(0.08, currentAlpha * 0.5)})`;
         ctx.fill();
 
         // Connect nearby points
@@ -170,7 +170,7 @@ export default function BackgroundGrid() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - dist / 130) * 0.04})`;
+            ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - dist / 130) * 0.06})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -190,16 +190,13 @@ export default function BackgroundGrid() {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* Deep Navy Radial Backdrops */}
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1100px] h-[650px] bg-gradient-to-b from-[#1e3a8a]/20 via-[#0b1b3d]/15 to-transparent blur-[140px] rounded-full" />
-      <div className="absolute top-[35%] -left-40 w-[600px] h-[600px] bg-[#d4af37]/5 blur-[160px] rounded-full" />
-      <div className="absolute top-[65%] -right-40 w-[700px] h-[700px] bg-[#172554]/25 blur-[160px] rounded-full" />
+      {/* Light Theme Subtle Radial Backdrops */}
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1100px] h-[650px] bg-gradient-to-b from-blue-100/40 via-amber-50/30 to-transparent blur-[140px] rounded-full" />
+      <div className="absolute top-[35%] -left-40 w-[600px] h-[600px] bg-[#d4af37]/8 blur-[160px] rounded-full" />
+      <div className="absolute top-[65%] -right-40 w-[700px] h-[700px] bg-blue-50/50 blur-[160px] rounded-full" />
 
       {/* HTML Canvas Layer */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-90" />
-      
-      {/* Scanline Vignette */}
-      <div className="absolute inset-0 bg-radial-vignette opacity-40" />
     </div>
   );
 }
