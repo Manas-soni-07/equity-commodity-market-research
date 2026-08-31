@@ -162,7 +162,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
               <div>
                 <label className="text-slate-700 font-medium block mb-1.5">Asset Classes of Interest</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {["Equity Indices", "Stock Futures", "MCX Bullion", "MCX Energy", "Global FX"].map(
+                  {["NIFTY & BANK NIFTY", "Indian Equities", "Gold & Silver", "Crude Oil", "Sector Analysis", "Research Reports"].map(
                     (asset) => (
                       <button
                         type="button"
@@ -171,7 +171,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                         className={`p-2 rounded-xl border text-[11px] text-center cursor-pointer transition-colors ${
                           assetInterests.includes(asset)
                             ? "bg-amber-50 border-[#d4af37] text-[#997c1f] font-bold shadow-xs"
-                            : "bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900"
+                            : "bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-950"
                         }`}
                       >
                         {asset}
@@ -182,17 +182,16 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
               </div>
 
               <div>
-                <label className="text-slate-700 font-medium block mb-1">Trading Profile / Background</label>
+                <label className="text-slate-700 font-medium block mb-1">Investor / Trader Profile</label>
                 <select
                   value={traderType}
                   onChange={(e) => setTraderType(e.target.value)}
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:border-[#d4af37] focus:bg-white transition-colors"
                 >
-                  <option>Discretionary / Prop Trader</option>
-                  <option>Family Office / HNI Investor</option>
-                  <option>Quantitative / Algorithmic Analyst</option>
-                  <option>Corporate Treasury / Hedger</option>
-                  <option>Independent Active Trader</option>
+                  <option>Individual Investor / Trader</option>
+                  <option>Active Market Participant</option>
+                  <option>Corporate / Desk</option>
+                  <option>Other</option>
                 </select>
               </div>
             </div>

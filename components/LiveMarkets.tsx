@@ -104,7 +104,7 @@ export default function LiveMarkets() {
         >
           <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#997c1f]">
-            Institutional Technical Engine
+            INDIAN MARKET — LIVE MONITOR
           </span>
         </motion.div>
 
@@ -115,7 +115,7 @@ export default function LiveMarkets() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4"
         >
-          LIVE MARKET <span className="gold-gradient-text">INTELLIGENCE</span>
+          INDIAN MARKET — <span className="gold-gradient-text">LIVE</span>
         </motion.h2>
 
         <motion.p
@@ -125,7 +125,7 @@ export default function LiveMarkets() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-base sm:text-lg text-slate-600 font-light"
         >
-          Track market movements, trends and key levels in real time.
+          Track key Indian market indices and commodities in real time.
         </motion.p>
       </div>
 

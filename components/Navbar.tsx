@@ -129,13 +129,24 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
           </nav>
 
 
+          {/* Desktop Right CTA: "Get Research" */}
+          <div className="hidden lg:flex items-center gap-3">
+            <button
+              onClick={onOpenConsultation}
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-xs font-mono tracking-wider uppercase transition-all duration-300 hover:scale-105 gold-glow-button flex items-center gap-2 cursor-pointer shadow-md active:scale-95"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Get Research</span>
+            </button>
+          </div>
+
           {/* Mobile Menu Hamburger Button */}
           <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={onOpenConsultation}
-              className="px-3 py-1.5 rounded-lg bg-[#d4af37] text-slate-950 font-bold text-[11px] font-mono uppercase cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[#d4af37] text-slate-950 font-bold text-[11px] font-mono uppercase cursor-pointer shadow-xs"
             >
-              Access
+              Get Research
             </button>
 
             <button

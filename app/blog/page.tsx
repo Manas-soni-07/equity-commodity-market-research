@@ -25,16 +25,25 @@ export default function BlogPage() {
 
   const categories = [
     "All",
-    "Market Outlook",
+    "Indian Equities",
+    "NIFTY & SENSEX",
+    "Bank NIFTY",
+    "Commodities",
     "Technical Analysis",
-    "Equity Research",
-    "Commodity Outlook",
-    "Weekly Market Review",
+    "Market Outlook",
   ];
 
   const filteredArticles =
     selectedCategory === "All"
       ? RESEARCH_ARTICLES
+      : selectedCategory === "NIFTY & SENSEX"
+      ? RESEARCH_ARTICLES.filter((a) => a.category === "NIFTY 50" || a.category === "Indian Stock Market")
+      : selectedCategory === "Commodities"
+      ? RESEARCH_ARTICLES.filter((a) => a.category === "Gold & Silver" || a.category === "Crude Oil" || a.category === "Commodity Market")
+      : selectedCategory === "Indian Equities"
+      ? RESEARCH_ARTICLES.filter((a) => a.category === "Sector Analysis" || a.category === "Equity Research" || a.category === "Indian Stock Market")
+      : selectedCategory === "Market Outlook"
+      ? RESEARCH_ARTICLES.filter((a) => a.category === "Weekly Market Outlook")
       : RESEARCH_ARTICLES.filter((a) => a.category === selectedCategory);
 
   return (
@@ -50,12 +59,12 @@ export default function BlogPage() {
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
-          MARKET INSIGHTS & <br />
-          <span className="gold-gradient-text">TECHNICAL ANALYSIS</span>
+          MARKET RESEARCH & <br />
+          <span className="gold-gradient-text">INSIGHTS</span>
         </h1>
 
         <p className="text-base sm:text-xl text-slate-600 max-w-3xl mx-auto font-light leading-relaxed mb-10">
-          Institutional-grade commentary, quantitative market geometry breakdowns, and multi-asset price action briefs from our senior analysts.
+          Insights and educational content covering Indian equities, indices and commodities.
         </p>
 
         {/* Categories */}

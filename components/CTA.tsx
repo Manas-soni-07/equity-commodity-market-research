@@ -59,31 +59,31 @@ export default function CTA({ onOpenConsultation }: CTAProps) {
 
         {/* Heading */}
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
-          READY TO UNDERSTAND <br />
-          <span className="gold-gradient-text">THE MARKET BETTER?</span>
+          STAY INFORMED. <br />
+          <span className="gold-gradient-text">UNDERSTAND THE MARKET.</span>
         </h2>
 
         {/* Subtext */}
         <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10 font-light">
-          Access research, analysis and market intelligence designed to help you stay ahead of market movements.
+          Explore research and market insights focused on Indian equities, indices and commodities.
         </p>
 
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-          <button
-            onClick={onOpenConsultation}
+          <a
+            href="/services"
             className="w-full sm:w-auto px-9 py-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 gold-glow-button flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-95"
           >
-            <span>Get Started</span>
+            <span>Explore Research</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
 
           <button
             onClick={onOpenConsultation}
             className="w-full sm:w-auto px-9 py-4 rounded-xl bg-white border-2 border-[#d4af37]/60 text-slate-900 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-slate-50 hover:border-[#d4af37] hover:scale-105 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
           >
             <Mail className="w-4 h-4 text-[#d4af37]" />
-            <span>Contact Research Team</span>
+            <span>Contact Us</span>
           </button>
         </div>
 

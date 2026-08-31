@@ -1,16 +1,17 @@
 export const BRAND_CONFIG = {
   name: "EQUITY & COMMODITY MARKET RESEARCH",
   shortName: "ECMR",
-  tagline: "STRATEGY • ANALYSIS • INSIGHT",
-  heroHeading: "TURN MARKET DATA INTO BETTER DECISIONS.",
+  tagline: "Research. Analysis. Market Insights.",
+  supportingTagline: "Understanding Indian Markets Through Research & Analysis",
+  heroHeading: "UNDERSTAND THE INDIAN MARKET. MAKE INFORMED DECISIONS.",
   heroSubheading:
-    "Equity & Commodity Market Research delivers research-driven market analysis, technical insights and actionable market intelligence.",
+    "Equity & Commodity Market Research provides research-based market analysis across Indian equities, indices and commodities, helping investors and traders understand market trends, technical levels and important market developments.",
   experienceYears: "15+",
-  accuracyFocus: "Institutional Grade",
-  marketCoverage: "Multi-Asset (Equity, F&O, Commodity, FX)",
-  dailySignalsCount: "Daily Actionable Briefs",
+  accuracyFocus: "Research Driven",
+  marketCoverage: "Indian Equities, Indices & Commodities",
+  dailySignalsCount: "Daily Market Observations",
   disclaimer:
-    "Information provided on this website is for educational and research purposes only and should not be considered investment, financial or trading advice. Past performance does not guarantee future results. Market investments are subject to market risks.",
+    "Market information and research provided on this website are for informational and educational purposes only and should not be considered investment advice, financial advice or a recommendation to buy or sell any security or commodity. Investments in securities and commodities are subject to market risks. Please conduct your own research and consult a qualified financial professional where appropriate.",
   supportEmail: "research@equitycommodityresearch.com",
   contactPhone: "+91 (0) 22 4890 1200",
   headquarters: "Bandra Kurla Complex (BKC), Mumbai, Maharashtra 400051",
@@ -30,41 +31,36 @@ export const PROCESS_STEPS = [
   {
     step: "01",
     title: "DATA",
-    subtitle: "Collect relevant market data",
-    description:
-      "Aggregating macro indicators, multi-exchange order flow, institutional volume distribution, and tick-level price action.",
+    subtitle: "Track relevant market data",
+    description: "Track relevant market and price information across Indian equities, indices and commodities.",
     icon: "Database",
   },
   {
     step: "02",
     title: "ANALYSIS",
-    subtitle: "Technical & market analysis",
-    description:
-      "Synthesizing price geometry, harmonic patterns, multi-timeframe moving averages, support/resistance zones and volatility clusters.",
+    subtitle: "Technical & price analysis",
+    description: "Study market trends, technical indicators and important price levels.",
     icon: "Cpu",
   },
   {
     step: "03",
-    title: "INSIGHT",
-    subtitle: "Identify important market signals",
-    description:
-      "Isolating high-probability structural trend shifts, breakout confirmations, and liquidity sweeps with precise risk definitions.",
-    icon: "Lightbulb",
-  },
-  {
-    step: "04",
     title: "RESEARCH",
-    subtitle: "Create structured research",
-    description:
-      "Publishing institutional-grade briefs detailing macro context, key pivot levels, risk/reward dynamics, and scenario models.",
+    subtitle: "Structured research creation",
+    description: "Convert market observations into structured, objective research.",
     icon: "FileText",
   },
   {
+    step: "04",
+    title: "INSIGHT",
+    subtitle: "Identify critical market levels",
+    description: "Highlight important trends, levels and market developments.",
+    icon: "Lightbulb",
+  },
+  {
     step: "05",
-    title: "ACTION",
-    subtitle: "Help clients understand market opportunities",
-    description:
-      "Empowering traders and investors with clear, objective, and timely market intelligence for disciplined execution.",
+    title: "UPDATE",
+    subtitle: "Timely research distribution",
+    description: "Keep clients informed through timely research and market updates.",
     icon: "Compass",
   },
 ];
@@ -72,32 +68,143 @@ export const PROCESS_STEPS = [
 export const WHY_CHOOSE_US_ITEMS = [
   {
     number: "01",
-    title: "Research Driven",
-    description:
-      "Every report is backed by quantitative data, multi-exchange volume profile verification, and rigorous mathematical backtesting.",
+    title: "DATA-DRIVEN",
+    description: "Research based on relevant market data and observable market trends.",
   },
   {
     number: "02",
-    title: "Technical Expertise",
-    description:
-      "Deep expertise across advanced price action, Fibonacci expansions, Wyckoff accumulation structures, and volatility regimes.",
+    title: "INDIAN MARKET FOCUS",
+    description: "Focused specifically on Indian equity and commodity markets.",
   },
   {
     number: "03",
-    title: "Market-Focused Insights",
-    description:
-      "Zero noise, zero sensationalism. We filter out the chatter to deliver crisp, objective, institutional-grade market intelligence.",
+    title: "CLEAR ANALYSIS",
+    description: "Complex market information presented in a structured, easy-to-understand format.",
   },
   {
     number: "04",
-    title: "Equity & Commodity Coverage",
-    description:
-      "Comprehensive multi-asset coverage across Nifty/BankNifty index derivatives, sectoral equities, Bullion (Gold/Silver), and Energy (Crude).",
+    title: "TECHNICAL INSIGHTS",
+    description: "Important price levels, trends, momentum and market structure.",
   },
   {
     number: "05",
-    title: "Timely Market Updates",
-    description:
-      "Pre-market strategy briefings before 9:00 AM, mid-day structural updates, and comprehensive post-close technical evaluations.",
+    title: "TIMELY INFORMATION",
+    description: "Stay informed about important market developments and research updates.",
   },
 ];
+
+export const SERVICES_LIST = [
+  {
+    id: "equity-research",
+    number: "SERVICE 01",
+    title: "EQUITY RESEARCH",
+    tagline: "INDIAN LISTED COMPANIES • SECTORS • MARKET TRENDS",
+    description: "Research and analysis covering Indian listed companies, sectors and equity-market trends.",
+    items: [
+      "Stock analysis",
+      "Sector analysis",
+      "Market trends",
+      "Fundamental observations",
+      "Technical observations",
+    ],
+  },
+  {
+    id: "technical-analysis",
+    number: "SERVICE 02",
+    title: "TECHNICAL ANALYSIS",
+    tagline: "PRICE ACTION • SUPPORT & RESISTANCE • MOMENTUM",
+    description: "Technical analysis designed to help understand price trends, support and resistance levels, momentum and market structure.",
+    items: [
+      "Support & Resistance",
+      "Trend Analysis",
+      "Breakouts",
+      "Momentum",
+      "Price Action",
+      "Technical Levels",
+    ],
+  },
+  {
+    id: "index-analysis",
+    number: "SERVICE 03",
+    title: "INDEX ANALYSIS",
+    tagline: "NIFTY 50 • SENSEX • BANK NIFTY",
+    description: "Analysis of major Indian indices including NIFTY 50, SENSEX and BANK NIFTY.",
+    items: [
+      "Index trend",
+      "Important levels",
+      "Market structure",
+      "Support & resistance",
+      "Momentum",
+    ],
+  },
+  {
+    id: "commodity-research",
+    number: "SERVICE 04",
+    title: "COMMODITY RESEARCH",
+    tagline: "GOLD • SILVER • CRUDE OIL",
+    description: "Research and analysis covering major commodities traded in the Indian market.",
+    items: [
+      "Gold",
+      "Silver",
+      "Crude Oil",
+      "Commodity trends",
+      "Technical levels",
+      "Market-moving factors",
+    ],
+  },
+  {
+    id: "market-outlook",
+    number: "SERVICE 05",
+    title: "MARKET OUTLOOK",
+    tagline: "DAILY & WEEKLY MARKET SCENARIOS",
+    description: "Structured market observations covering important developments, trends and potential market scenarios.",
+    items: [
+      "Daily market view",
+      "Weekly market outlook",
+      "Important events",
+      "Sector trends",
+      "Market sentiment",
+    ],
+  },
+  {
+    id: "research-reports",
+    number: "SERVICE 06",
+    title: "RESEARCH REPORTS",
+    tagline: "STRUCTURED & ACCESSIBLE DOSSIERS",
+    description: "Structured research reports designed to present market information and analysis in a clear and easy-to-understand format.",
+    items: [
+      "Pre-market summaries",
+      "Technical chart dossiers",
+      "Weekly sector review",
+      "Commodity macro outlook",
+      "Actionable market observations",
+    ],
+  },
+];
+
+export const MARKETS_COVERED = {
+  indices: [
+    "NIFTY 50",
+    "SENSEX",
+    "BANK NIFTY",
+    "NIFTY IT",
+    "NIFTY AUTO",
+    "NIFTY PHARMA",
+    "NIFTY FMCG",
+    "NIFTY METAL",
+    "NIFTY REALTY",
+  ],
+  equities: [
+    "Indian listed stocks",
+    "Large-cap companies",
+    "Mid-cap companies",
+    "Sector-wise market analysis",
+  ],
+  commodities: [
+    "GOLD",
+    "SILVER",
+    "CRUDE OIL",
+    "Other actively tracked commodities",
+  ],
+};
+

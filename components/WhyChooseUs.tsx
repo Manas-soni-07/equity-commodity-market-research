@@ -19,7 +19,7 @@ export default function WhyChooseUs() {
           >
             <Shield className="w-3.5 h-3.5 text-[#d4af37]" />
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#997c1f]">
-              Institutional Edge
+              RESEARCH VALUE
             </span>
           </motion.div>
 
@@ -30,7 +30,7 @@ export default function WhyChooseUs() {
             transition={{ delay: 0.1 }}
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight"
           >
-            RESEARCH BUILT AROUND <span className="gold-gradient-text">THE MARKET.</span>
+            RESEARCH THAT MAKES THE MARKET <span className="gold-gradient-text">EASIER TO UNDERSTAND</span>
           </motion.h2>
 
           <motion.p
@@ -40,21 +40,21 @@ export default function WhyChooseUs() {
             transition={{ delay: 0.2 }}
             className="text-slate-600 text-sm sm:text-base leading-relaxed font-light"
           >
-            We eliminate retail noise and speculative hype. Our research is architected on mathematical price geometry, multi-exchange liquidity patterns, and strict risk-first framework.
+            Our objective is to make Indian equity and commodity market information clear, accessible and structured for informed decision-making.
           </motion.p>
 
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs font-mono text-slate-700">
-            <div className="flex items-center gap-2 text-emerald-700 font-medium">
+            <div className="flex items-center gap-2 text-slate-800 font-medium">
               <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
-              <span>Multi-Timeframe Trend Invalidation Rules</span>
+              <span>Objective, Data-Backed Observations</span>
             </div>
-            <div className="flex items-center gap-2 text-emerald-700 font-medium">
+            <div className="flex items-center gap-2 text-slate-800 font-medium">
               <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
-              <span>Zero Ambiguous Signals or Subjective Bias</span>
+              <span>Dedicated Indian Market Coverage</span>
             </div>
-            <div className="flex items-center gap-2 text-emerald-700 font-medium">
+            <div className="flex items-center gap-2 text-slate-800 font-medium">
               <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
-              <span>Strict Focus on Risk/Reward Asymmetry</span>
+              <span>Actionable Technical Levels & Price Geometry</span>
             </div>
           </div>
         </div>

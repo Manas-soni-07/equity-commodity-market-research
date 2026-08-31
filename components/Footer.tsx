@@ -84,21 +84,21 @@ export default function Footer() {
           {/* Coverage & Asset Classes (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-              Research Coverage
+              Markets
             </h4>
             <ul className="space-y-2 text-xs font-mono">
-              <li className="text-slate-300">Nifty 50 & Bank Nifty Derivatives</li>
-              <li className="text-slate-300">MCX Gold & Silver Bullion</li>
-              <li className="text-slate-300">WTI & MCX Crude Oil / Natural Gas</li>
-              <li className="text-slate-300">Sectoral Rotation & Harmonic Models</li>
-              <li className="text-slate-300">USD/INR & Global Currency Matrices</li>
+              <li className="text-slate-300">NIFTY 50</li>
+              <li className="text-slate-300">SENSEX</li>
+              <li className="text-slate-300">BANK NIFTY</li>
+              <li className="text-slate-300">Indian Equities</li>
+              <li className="text-slate-300">Commodities (Gold, Silver, Crude)</li>
             </ul>
           </div>
 
           {/* Contact Details (3 cols) */}
           <div className="lg:col-span-3 space-y-3 text-xs">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-              Institutional Desk
+              Contact Research Team
             </h4>
             <div className="space-y-2.5">
               <div className="flex items-start gap-2.5">
@@ -121,15 +121,15 @@ export default function Footer() {
         <div className="py-8 border-b border-[#15243e] space-y-3">
           <div className="flex items-center gap-2 text-amber-300 font-mono text-xs font-bold">
             <ShieldAlert className="w-4 h-4 text-[#d4af37]" />
-            <span>MANDATORY REGULATORY & RISK DISCLOSURE</span>
+            <span>IMPORTANT REGULATORY DISCLAIMER</span>
           </div>
 
           <p className="text-xs text-amber-200/90 font-medium">
-            Market investments are subject to market risks. Read all scheme and contract related documents carefully before investing.
+            Market information and research provided on this website are for informational and educational purposes only and should not be considered investment advice, financial advice or a recommendation to buy or sell any security or commodity.
           </p>
 
           <p className="text-[11px] text-slate-400 leading-relaxed font-light">
-            {BRAND_CONFIG.disclaimer}
+            Investments in securities and commodities are subject to market risks. Please conduct your own research and consult a qualified financial professional where appropriate.
           </p>
         </div>
 

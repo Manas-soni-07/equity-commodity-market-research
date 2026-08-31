@@ -23,11 +23,12 @@ export default function Insights({ onSelectArticle }: InsightsProps) {
 
   const categories = [
     "All",
-    "Market Outlook",
-    "Technical Analysis",
-    "Equity Research",
-    "Commodity Outlook",
-    "Weekly Market Review",
+    "Weekly Market Outlook",
+    "NIFTY 50",
+    "Bank NIFTY",
+    "Sector Analysis",
+    "Gold & Silver",
+    "Crude Oil",
   ];
 
   const filteredArticles = selectedCategory === "All"

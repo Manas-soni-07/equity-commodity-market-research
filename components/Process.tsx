@@ -33,9 +33,9 @@ export default function Process() {
           viewport={{ once: true }}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-[#d4af37]/40 mb-3 shadow-sm"
         >
-          <GitBranch className="w-3.5 h-3.5 text-[#d4af37]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#997c1f]">
-            Systematic Methodology
+            HOW OUR RESEARCH WORKS
           </span>
         </motion.div>
 
@@ -46,7 +46,7 @@ export default function Process() {
           transition={{ delay: 0.1 }}
           className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4"
         >
-          STRUCTURED RESEARCH <span className="gold-gradient-text">METHODOLOGY</span>
+          FROM MARKET DATA <span className="gold-gradient-text">TO MARKET INSIGHT</span>
         </motion.h2>
 
         <motion.p
@@ -56,7 +56,7 @@ export default function Process() {
           transition={{ delay: 0.2 }}
           className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-light"
         >
-          How raw tick data is distilled into institutional-grade, risk-defined market intelligence.
+          A disciplined 5-step research process converting market observations into structured insights.
         </motion.p>
       </div>
 

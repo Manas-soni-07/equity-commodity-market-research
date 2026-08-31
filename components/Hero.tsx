@@ -109,89 +109,88 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
         {/* Large Prominent Hero Brand Emblem & Name */}
      
 
+        {/* Small trust badge */}
+        <motion.div
+          variants={itemFadeUp}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-[#d4af37]/40 text-xs font-mono text-[#997c1f] mb-6 shadow-xs"
+        >
+          <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
+          <span>Equity • Indices • Commodities • Technical Analysis</span>
+        </motion.div>
+
         {/* Animated Word-By-Word Heading */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-6 max-w-4xl">
-          {headingWords.map((word, index) => {
-            const isGold = word === "BETTER" || word === "DECISIONS.";
-            return (
-              <motion.span
-                key={index}
-                variants={wordVariants}
-                className={`inline-block mr-2.5 sm:mr-4 ${
-                  isGold ? "gold-gradient-text drop-shadow-[0_4px_20px_rgba(212,175,55,0.25)]" : "text-slate-900"
-                }`}
-              >
-                {word}
-              </motion.span>
-            );
-          })}
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-6 max-w-4xl">
+          UNDERSTAND THE INDIAN MARKET. <br />
+          <span className="gold-gradient-text drop-shadow-[0_4px_20px_rgba(212,175,55,0.25)]">
+            MAKE INFORMED DECISIONS.
+          </span>
         </h1>
 
         {/* Subheading */}
         <motion.p
           variants={itemFadeUp}
-          className="text-lg sm:text-xl md:text-2xl text-slate-600 max-w-3xl leading-relaxed mb-10 font-light"
+          className="text-base sm:text-lg md:text-xl text-slate-600 max-w-3xl leading-relaxed mb-10 font-light"
         >
-          <span className="text-slate-900 font-semibold">Equity & Commodity Market Research</span> delivers research-driven market analysis, technical insights and actionable market intelligence.
+          <strong className="text-slate-900 font-semibold">Equity & Commodity Market Research</strong> provides research-based market analysis across Indian equities, indices and commodities, helping investors and traders understand market trends, technical levels and important market developments.
         </motion.p>
 
-        {/* CTAs with Magnetic Hover & Shimmer Animation */}
+        {/* CTAs */}
         <motion.div
           variants={itemFadeUp}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full max-w-md"
         >
           <a
             href="#research"
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 gold-glow-button flex items-center justify-center gap-2 group cursor-pointer shadow-md"
+            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8218] text-slate-950 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:scale-105 gold-glow-button flex items-center justify-center gap-2 group cursor-pointer shadow-md active:scale-95"
           >
-            <span>Explore Market Research</span>
+            <span>Explore Our Research</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
 
           <button
             onClick={onOpenConsultation}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white border-2 border-[#d4af37]/60 text-slate-900 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-slate-50 hover:border-[#d4af37] hover:scale-105 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white border-2 border-[#d4af37]/60 text-slate-900 font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-slate-50 hover:border-[#d4af37] hover:scale-105 shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
           >
             <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
-            <span>Get Research Access</span>
+            <span>Contact Research Team</span>
           </button>
         </motion.div>
 
-        {/* Floating Key Technical Value Pillars */}
+        {/* Key Market Coverage Pillars */}
         <motion.div
           variants={itemFadeUp}
           className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full mt-14 pt-8 border-t border-slate-200"
         >
-          <div className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
             <div className="flex items-center gap-2 text-[#d4af37] mb-1">
               <BarChart2 className="w-4 h-4" />
-              <span className="text-xs font-mono font-bold text-slate-900">Equity Indices</span>
+              <span className="text-xs font-mono font-bold text-slate-900">Indian Indices</span>
             </div>
-            <p className="text-[11px] text-slate-500">Nifty 50, Bank Nifty & Sectoral Scrips</p>
+            <p className="text-[11px] text-slate-600">NIFTY 50, SENSEX & BANK NIFTY</p>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
+            <div className="flex items-center gap-2 text-[#d4af37] mb-1">
+              <TrendingUp className="w-4 h-4" />
+              <span className="text-xs font-mono font-bold text-slate-900">Equity Research</span>
+            </div>
+            <p className="text-[11px] text-slate-600">Large-Cap, Mid-Cap & Sector Trends</p>
+          </div>
+
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
             <div className="flex items-center gap-2 text-[#d4af37] mb-1">
               <Zap className="w-4 h-4" />
-              <span className="text-xs font-mono font-bold text-slate-900">MCX Bullion & Energy</span>
+              <span className="text-xs font-mono font-bold text-slate-900">Commodity Research</span>
             </div>
-            <p className="text-[11px] text-slate-500">Gold, Silver, Crude & Natural Gas</p>
+            <p className="text-[11px] text-slate-600">Gold, Silver & Crude Oil</p>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
             <div className="flex items-center gap-2 text-[#d4af37] mb-1">
               <Activity className="w-4 h-4" />
-              <span className="text-xs font-mono font-bold text-slate-900">Price Action & Levels</span>
+              <span className="text-xs font-mono font-bold text-slate-900">Technical Analysis</span>
             </div>
-            <p className="text-[11px] text-slate-500">Harmonics, Order Flow & Pivot Points</p>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#d4af37]/50 transition-all text-left">
-            <div className="flex items-center gap-2 text-[#d4af37] mb-1">
-              <Layers className="w-4 h-4" />
-              <span className="text-xs font-mono font-bold text-slate-900">Zero Noise</span>
-            </div>
-            <p className="text-[11px] text-slate-500">Pure Institutional Risk-Reward Focus</p>
+            <p className="text-[11px] text-slate-600">Support, Resistance & Price Action</p>
           </div>
         </motion.div>
       </motion.div>

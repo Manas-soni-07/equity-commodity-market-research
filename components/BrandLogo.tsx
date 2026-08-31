@@ -145,11 +145,11 @@ export default function BrandLogo({
               isDarkTheme ? "text-amber-200/90" : "text-[#997c1f]"
             }`}
           >
-            <span>STRATEGY</span>
+            <span>RESEARCH</span>
             <span className="text-[#d4af37] text-[6px]">•</span>
             <span>ANALYSIS</span>
             <span className="text-[#d4af37] text-[6px]">•</span>
-            <span>INSIGHT</span>
+            <span>MARKET INSIGHTS</span>
           </span>
         )}
       </div>

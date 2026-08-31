@@ -34,7 +34,7 @@ export default function MarketPulse() {
         >
           <Activity className="w-3.5 h-3.5 text-[#d4af37]" />
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#997c1f]">
-            Real-Time Breadth & Sentiment
+            INDIAN MARKET SNAPSHOT
           </span>
         </motion.div>
 
@@ -55,7 +55,7 @@ export default function MarketPulse() {
           transition={{ delay: 0.2 }}
           className="text-slate-600 text-sm sm:text-base"
         >
-          Aggregated institutional sentiment, advance-decline ratios, and systemic volatility measures.
+          A quick view of what is happening across the Indian market.
         </motion.p>
       </div>
 
@@ -69,23 +69,26 @@ export default function MarketPulse() {
           transition={{ duration: 0.5 }}
           className="p-6 rounded-3xl bg-white border border-slate-200 hover:border-[#d4af37]/50 transition-all duration-300 shadow-md hover:shadow-xl relative overflow-hidden group"
         >
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-300 flex items-center justify-center text-emerald-600">
                 <TrendingUp className="w-4 h-4" />
               </div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
-                Market Structure
-              </span>
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
+                MARKET TREND
+              </h3>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 font-mono text-xs font-bold">
               {pulse.trend.status}
             </span>
           </div>
+          <p className="text-xs text-slate-500 mb-4 font-light">
+            Understand the broader direction of the market.
+          </p>
 
-          <div className="my-5">
+          <div className="my-4">
             <div className="flex items-baseline justify-between mb-2">
-              <span className="text-xs text-slate-500">Bullish Conviction Score</span>
+              <span className="text-xs text-slate-600">Trend Conviction Index</span>
               <span className="text-2xl font-bold font-mono text-slate-900">
                 <AnimatedCounter to={pulse.trend.strength} suffix="/100" duration={1.5} />
               </span>
@@ -116,21 +119,24 @@ export default function MarketPulse() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="p-6 rounded-3xl bg-white border border-slate-200 hover:border-[#d4af37]/50 transition-all duration-300 shadow-md hover:shadow-xl relative overflow-hidden"
         >
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-300 flex items-center justify-center text-sky-600">
                 <BarChart className="w-4 h-4" />
               </div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
-                Market Breadth
-              </span>
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
+                MARKET BREADTH
+              </h3>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 font-mono text-xs font-bold">
               Ratio: <AnimatedCounter to={pulse.breadth.advanceDeclineRatio} decimals={2} suffix=":1" />
             </span>
           </div>
+          <p className="text-xs text-slate-500 mb-4 font-light">
+            Track advances, declines and overall participation.
+          </p>
 
-          <div className="grid grid-cols-2 gap-4 my-4">
+          <div className="grid grid-cols-2 gap-4 my-3">
             <div className="p-3 rounded-2xl bg-slate-50 border border-emerald-200">
               <span className="text-[11px] text-slate-500 block mb-0.5">Advances</span>
               <span className="text-xl font-bold font-mono text-emerald-600">
@@ -171,7 +177,7 @@ export default function MarketPulse() {
           </div>
         </motion.div>
 
-        {/* 3. Volatility (India VIX) Card */}
+        {/* 3. Volatility Card */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -179,21 +185,24 @@ export default function MarketPulse() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="p-6 rounded-3xl bg-white border border-slate-200 hover:border-[#d4af37]/50 transition-all duration-300 shadow-md hover:shadow-xl relative overflow-hidden"
         >
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-300 flex items-center justify-center text-[#b89628]">
                 <Gauge className="w-4 h-4" />
               </div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
-                Volatility Index (VIX)
-              </span>
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
+                VOLATILITY
+              </h3>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 font-mono text-xs font-bold">
-              {pulse.volatility.status} Volatility
+              India VIX
             </span>
           </div>
+          <p className="text-xs text-slate-500 mb-4 font-light">
+            Monitor changing levels of market volatility.
+          </p>
 
-          <div className="flex items-baseline justify-between my-4">
+          <div className="flex items-baseline justify-between my-3">
             <span className="text-3xl sm:text-4xl font-extrabold font-mono text-slate-900">
               <AnimatedCounter to={pulse.volatility.vixValue} decimals={2} duration={1.4} />
             </span>
@@ -205,18 +214,18 @@ export default function MarketPulse() {
 
           <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 space-y-1">
             <div className="flex justify-between">
-              <span className="text-slate-500">Implied Volatility:</span>
-              <span className="text-emerald-700 font-semibold">Subdued / Constructive</span>
+              <span className="text-slate-500">Volatility Regime:</span>
+              <span className="text-emerald-700 font-semibold">{pulse.volatility.status} Volatility</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Options Pricing:</span>
-              <span className="text-[#997c1f] font-semibold">Favorable For Momentum</span>
+              <span className="text-slate-500">Market Environment:</span>
+              <span className="text-[#997c1f] font-semibold">Orderly / Constructive</span>
             </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Secondary Pulse Grid: Top Gainers, Losers, 52W Highs/Lows */}
+      {/* Secondary Pulse Grid: TOP GAINERS, TOP LOSERS, 52-WEEK HIGHS & LOWS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
         {/* Top Gainers */}
         <motion.div
@@ -225,12 +234,15 @@ export default function MarketPulse() {
           viewport={{ once: true }}
           className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm"
         >
-          <div className="flex items-center gap-2 mb-4 text-emerald-600">
+          <div className="flex items-center gap-2 mb-1 text-emerald-600">
             <ArrowUpRight className="w-4 h-4" />
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
-              Top Market Gainers
+              TOP GAINERS
             </h3>
           </div>
+          <p className="text-xs text-slate-500 mb-4 font-light">
+            Stocks showing strong positive movement.
+          </p>
 
           <div className="space-y-2.5">
             {pulse.topGainers.map((item) => (
@@ -261,12 +273,15 @@ export default function MarketPulse() {
           transition={{ delay: 0.1 }}
           className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm"
         >
-          <div className="flex items-center gap-2 mb-4 text-rose-600">
+          <div className="flex items-center gap-2 mb-1 text-rose-600">
             <ArrowDownRight className="w-4 h-4" />
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
-              Top Market Losers
+              TOP LOSERS
             </h3>
           </div>
+          <p className="text-xs text-slate-500 mb-4 font-light">
+            Stocks experiencing significant declines.
+          </p>
 
           <div className="space-y-2.5">
             {pulse.topLosers.map((item) => (
@@ -297,11 +312,16 @@ export default function MarketPulse() {
           transition={{ delay: 0.2 }}
           className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between"
         >
-          <div className="flex items-center gap-2 mb-4 text-[#997c1f]">
-            <Zap className="w-4 h-4" />
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
-              52-Week Structural Extremes
-            </h3>
+          <div>
+            <div className="flex items-center gap-2 mb-1 text-[#997c1f]">
+              <Zap className="w-4 h-4" />
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
+                52-WEEK HIGHS & LOWS
+              </h3>
+            </div>
+            <p className="text-xs text-slate-500 mb-4 font-light">
+              Track stocks approaching important yearly price levels.
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-4 my-auto">
@@ -310,7 +330,7 @@ export default function MarketPulse() {
               <span className="text-3xl font-extrabold font-mono text-emerald-600">
                 <AnimatedCounter to={pulse.highsLows52W.highsCount} duration={1.8} />
               </span>
-              <span className="text-[10px] text-slate-500 block mt-1">Scaling Peaks</span>
+              <span className="text-[10px] text-slate-500 block mt-1">Near Yearly High</span>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
@@ -318,12 +338,12 @@ export default function MarketPulse() {
               <span className="text-3xl font-extrabold font-mono text-rose-600">
                 <AnimatedCounter to={pulse.highsLows52W.lowsCount} duration={1.8} />
               </span>
-              <span className="text-[10px] text-slate-500 block mt-1">Year Lows</span>
+              <span className="text-[10px] text-slate-500 block mt-1">Near Yearly Low</span>
             </div>
           </div>
 
           <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500 text-center">
-            New highs outnumber lows by <span className="text-[#997c1f] font-bold">12.3 : 1</span>
+            Stocks at 52-week highs outnumber lows by <span className="text-[#997c1f] font-bold">12.3 : 1</span>
           </div>
         </motion.div>
       </div>
